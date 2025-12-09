@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}Gio Hang | PyShop{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-gradient-to-r from-primary-700 to-accent-600 text-white py-12">
+    <div class="container mx-auto px-4">
+        <nav class="flex items-center gap-2 text-sm text-white/70 mb-4">
+            <a href="{% url 'home' %}" class="hover:text-white transition">Trang chu</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-white">Gio hang</span>
+        </nav>
+        <h1 class="text-4xl md:text-5xl font-bold">Gio Hang Cua Ban</h1>
+    </div>
+</section>
+
+<!-- Cart Content -->
+<section class="py-12">
+    <div class="container mx-auto px-4">
+        {% if cart_items %}
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Cart Items -->
+            <div class="flex-1">
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                    <!-- Header -->
+                    <div class="hidden md:grid grid-cols-12 gap-4 p-6 bg-gray-50 text-sm font-semibold text-gray-600">
+                        <div class="col-span-6">San pham</div>
+                        <div class="col-span-2 text-center">Gia</div>
+                        <div class="col-span-2 text-center">So luong</div>
+                        <div class="col-span-2 text-right">Tong</div>
+                    </div>
+
+                    <!-- Items -->
+                    {% for item in cart_items %}
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 p-6 border-b items-center animate-fade-in"
+                        style="animation-delay: {{ forloop.counter0 }}00ms;">
+                        <!-- Product -->
+                        <div class="md:col-span-6 flex items-center gap-4">
+                            <div class="w-24 h-24 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0">
+                                {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                                    class="w-full h-full object-cover">
+                                {% else %}
+                                <div class="w-full h-full flex items-center justify-center">
+                                    <i class="fas fa-shuttlecock text-2xl text-gray-300"></i>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800 hover:text-primary-600 transition">
+                                    <a href="{% url 'product' slug=item.product.slug %}">{{ item.product.name }}</a>
+                                </h3>
+                                <p class="text-sm text-gray-500">{{ item.product.brand|default:"PyShop" }}</p>
+                                <!-- Mobile Price -->
+                                <p class="md:hidden text-lg font-bold text-primary-600 mt-2">{{
+                                    item.product.current_price|floatformat:0 }}d</p>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="hidden md:flex md:col-span-2 justify-center">
+                            <span class="font-semibold text-gray-800">{{ item.product.current_price|floatformat:0
+                                }}d</span>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="md:col-span-2 flex justify-center">
+                            <form action="{% url 'update_cart' item_id=item.id %}" method="POST"
+                                class="flex items-center">
+                                {% csrf_token %}
+                                <div class="flex items-center border rounded-xl overflow-hidden">
+                                    <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}"
+                                        class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 transition">
+                                        <i class="fas fa-minus text-sm"></i>
+                                    </button>
+                                    <span class="w-12 text-center font-semibold">{{ item.quantity }}</span>
+                                    <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}"
+                                        class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 transition">
+                                        <i class="fas fa-plus text-sm"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-4">
+                            <span class="font-bold text-lg text-primary-600">{{ item.total_price|floatformat:0
+                                }}d</span>
+                            <a href="{% url 'remove_from_cart' item_id=item.id %}"
+                                class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Continue Shopping -->
+                <div class="mt-6 flex items-center justify-between">
+                    <a href="{% url 'home' %}"
+                        class="flex items-center gap-2 text-gray-600 hover:text-primary-600 transition">
+                        <i class="fas fa-arrow-left"></i>
+                        Tiep tuc mua sam
+                    </a>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:w-96">
+                <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-40">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Tong Don Hang</h3>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Tam tinh</span>
+                            <span class="font-semibold text-gray-800">{{ subtotal|floatformat:0 }}d</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Phi van chuyen</span>
+                            <span class="font-semibold text-gray-800">{{ shipping|floatformat:0 }}d</span>
+                        </div>
+                        <hr class="border-dashed">
+                        <div class="flex justify-between text-lg">
+                            <span class="font-semibold">Tong cong</span>
+                            <span class="font-bold text-primary-600">{{ total|floatformat:0 }}d</span>
+                        </div>
+                    </div>
+
+                    <!-- Coupon -->
+                    <div class="mb-6">
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="Ma giam gia"
+                                class="flex-1 px-4 py-3 border rounded-xl outline-none focus:border-primary-500">
+                            <button
+                                class="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition">
+                                Ap dung
+                            </button>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'checkout' %}"
+                        class="block w-full py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white text-center font-semibold rounded-xl hover:shadow-lg hover:shadow-primary-500/30 transition-all btn-ripple">
+                        <i class="fas fa-lock mr-2"></i>
+                        Tien hanh thanh toan
+                    </a>
+
+                    <!-- Payment Methods -->
+                    <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-500 mb-3">Chap nhan thanh toan</p>
+                        <div class="flex items-center justify-center gap-3 text-gray-400">
+                            <i class="fab fa-cc-visa text-2xl"></i>
+                            <i class="fab fa-cc-mastercard text-2xl"></i>
+                            <i class="fas fa-wallet text-2xl"></i>
+                            <i class="fas fa-money-bill-wave text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Empty Cart -->
+        <div class="text-center py-20">
+            <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-8">
+                <i class="fas fa-shopping-cart text-5xl text-gray-300"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Gio hang trong</h2>
+            <p class="text-gray-500 mb-8 max-w-md mx-auto">Hay bat dau mua sam ngay de nhan nhung uu dai hap dan nhat tu
+                PyShop!</p>
+            <a href="{% url 'home' %}"
+                class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary-500/30 transition-all btn-ripple">
+                <i class="fas fa-shopping-bag"></i>
+                Bat dau mua sam
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Dang Nhap | PyShop{% endblock %}
+
+{% block content %}
+<section class="py-12 md:py-20">
+    <div class="container mx-auto px-4">
+        <div class="max-w-md mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <a href="{% url 'home' %}" class="inline-flex items-center gap-3 mb-6">
+                    <div
+                        class="w-14 h-14 bg-gradient-to-br from-primary-600 to-accent-500 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-white text-2xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold gradient-text">PyShop</span>
+                </a>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Chao Mung Tro Lai!</h1>
+                <p class="text-gray-600">Dang nhap de tiep tuc mua sam</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 animate-slide-up">
+                <form method="POST" action="{% url 'login' %}">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+                        <div class="flex items-center gap-2 text-red-600">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>{{ form.non_field_errors.0 }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ten dang nhap</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mat khau</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.password.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="remember" class="w-4 h-4 text-primary-600 rounded">
+                            <span class="text-sm text-gray-600">Ghi nho dang nhap</span>
+                        </label>
+                        <a href="#" class="text-sm text-primary-600 hover:underline">Quen mat khau?</a>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary-500/30 transition-all btn-ripple">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Dang Nhap
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="flex items-center gap-4 my-6">
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                    <span class="text-sm text-gray-500">hoac</span>
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                </div>
+
+                <!-- Social Login -->
+                <div class="space-y-3">
+                    <button
+                        class="w-full py-3 px-4 border-2 border-gray-200 rounded-xl font-medium hover:bg-gray-50 transition flex items-center justify-center gap-3">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+                        Dang nhap voi Google
+                    </button>
+                    <button
+                        class="w-full py-3 px-4 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition flex items-center justify-center gap-3">
+                        <i class="fab fa-facebook-f"></i>
+                        Dang nhap voi Facebook
+                    </button>
+                </div>
+            </div>
+
+            <!-- Register Link -->
+            <p class="text-center text-gray-600 mt-8">
+                Chua co tai khoan?
+                <a href="{% url 'register' %}" class="text-primary-600 font-semibold hover:underline">Dang ky ngay</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

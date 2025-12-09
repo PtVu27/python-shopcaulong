@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} | PyShop{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-gradient-to-r from-primary-700 to-accent-600 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl">
+            <nav class="flex items-center gap-2 text-sm text-white/70 mb-4">
+                <a href="{% url 'home' %}" class="hover:text-white transition">Trang chu</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <a href="{% url 'category_list' %}" class="hover:text-white transition">Danh muc</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">{{ category.name }}</span>
+            </nav>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ category.name }}</h1>
+            {% if category.description %}
+            <p class="text-white/80">{{ category.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="py-12">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <div class="lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded-2xl p-6 shadow-sm sticky top-40">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <i class="fas fa-filter text-primary-600"></i>
+                        Bo Loc
+                    </h3>
+                    
+                    <form method="GET" id="filterForm">
+                        <!-- Price Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Khoang gia</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="price_range" value="" class="text-primary-600" {% if not request.GET.min_price %}checked{% endif %}>
+                                    <span class="text-sm">Tat ca</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="price_range" value="0-500000" class="text-primary-600">
+                                    <span class="text-sm">Duoi 500,000d</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="price_range" value="500000-1000000" class="text-primary-600">
+                                    <span class="text-sm">500,000d - 1,000,000d</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="price_range" value="1000000-2000000" class="text-primary-600">
+                                    <span class="text-sm">1,000,000d - 2,000,000d</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="price_range" value="2000000-" class="text-primary-600">
+                                    <span class="text-sm">Tren 2,000,000d</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Brand Filter -->
+                        {% if brands %}
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Thuong hieu</h4>
+                            <div class="space-y-2 max-h-48 overflow-y-auto">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="brand" value="" class="text-primary-600" {% if not request.GET.brand %}checked{% endif %}>
+                                    <span class="text-sm">Tat ca</span>
+                                </label>
+                                {% for brand in brands %}
+                                {% if brand %}
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="brand" value="{{ brand }}" class="text-primary-600" {% if request.GET.brand == brand %}checked{% endif %}>
+                                    <span class="text-sm">{{ brand }}</span>
+                                </label>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <button type="submit" class="w-full py-3 bg-primary-600 text-white rounded-xl font-medium hover:bg-primary-700 transition">
+                            Ap dung
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="flex-1">
+                <!-- Sort -->
+                <div class="flex items-center justify-between mb-6">
+                    <p class="text-gray-600">
+                        <span class="font-semibold text-gray-800">{{ products.paginator.count }}</span> san pham
+                    </p>
+                    <select name="sort" onchange="window.location.href='?sort=' + this.value" class="px-4 py-2 border rounded-xl outline-none focus:border-primary-500">
+                        <option value="-created_at" {% if request.GET.sort == '-created_at' %}selected{% endif %}>Moi nhat</option>
+                        <option value="price" {% if request.GET.sort == 'price' %}selected{% endif %}>Gia thap - cao</option>
+                        <option value="-price" {% if request.GET.sort == '-price' %}selected{% endif %}>Gia cao - thap</option>
+                        <option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>Ten A-Z</option>
+                    </select>
+                </div>
+                
+                {% if products %}
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    {% for product in products %}
+                    <div class="bg-white rounded-2xl overflow-hidden card-hover group">
+                        <div class="relative aspect-square overflow-hidden">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            {% else %}
+                            <div class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                                <i class="fas fa-shuttlecock text-4xl text-gray-300"></i>
+                            </div>
+                            {% endif %}
+                            
+                            {% if product.sale_price %}
+                            <div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+                                -{{ product.discount_percent }}%
+                            </div>
+                            {% endif %}
+                            
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <a href="{% url 'product' slug=product.slug %}" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <form action="{% url 'add_to_cart' product_id=product.id %}" method="POST" class="inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="text-sm text-gray-500 mb-1">{{ product.brand|default:"PyShop" }}</div>
+                            <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2 group-hover:text-primary-600 transition">
+                                <a href="{% url 'product' slug=product.slug %}">{{ product.name }}</a>
+                            </h3>
+                            <div class="flex items-center gap-2">
+                                {% if product.sale_price %}
+                                <span class="text-lg font-bold text-primary-600">{{ product.sale_price|floatformat:0 }}d</span>
+                                <span class="text-sm text-gray-400 line-through">{{ product.price|floatformat:0 }}d</span>
+                                {% else %}
+                                <span class="text-lg font-bold text-primary-600">{{ product.price|floatformat:0 }}d</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if products.has_other_pages %}
+                <div class="flex items-center justify-center gap-2 mt-12">
+                    {% if products.has_previous %}
+                    <a href="?page={{ products.previous_page_number }}" class="w-10 h-10 flex items-center justify-center rounded-full border hover:bg-gray-100 transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% for num in products.paginator.page_range %}
+                    {% if products.number == num %}
+                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-primary-600 text-white font-medium">{{ num }}</span>
+                    {% elif num > products.number|add:'-3' and num < products.number|add:'3' %}
+                    <a href="?page={{ num }}" class="w-10 h-10 flex items-center justify-center rounded-full border hover:bg-gray-100 transition">{{ num }}</a>
+                    {% endif %}
+                    {% endfor %}
+                    
+                    {% if products.has_next %}
+                    <a href="?page={{ products.next_page_number }}" class="w-10 h-10 flex items-center justify-center rounded-full border hover:bg-gray-100 transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                {% else %}
+                <div class="text-center py-20">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-box-open text-4xl text-gray-300"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Khong tim thay san pham</h3>
+                    <p class="text-gray-500">Thu thay doi bo loc hoac quay lai sau</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

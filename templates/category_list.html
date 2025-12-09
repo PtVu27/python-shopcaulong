@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Danh Muc San Pham | PyShop{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-gradient-to-r from-primary-700 to-accent-600 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl">
+            <nav class="flex items-center gap-2 text-sm text-white/70 mb-4">
+                <a href="{% url 'home' %}" class="hover:text-white transition">Trang chu</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Danh muc</span>
+            </nav>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Danh Muc San Pham</h1>
+            <p class="text-white/80">Kham pha tat ca danh muc san pham cau long chinh hang tai PyShop</p>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Grid -->
+<section class="py-16">
+    <div class="container mx-auto px-4">
+        {% if categories %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for category in categories %}
+            <a href="{% url 'category' slug=category.slug %}" class="group">
+                <div class="relative aspect-[4/3] rounded-3xl overflow-hidden card-hover">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary-600 to-primary-800">
+                        {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-full object-cover opacity-70 group-hover:opacity-50 group-hover:scale-110 transition-all duration-500">
+                        {% endif %}
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">{{ category.name }}</h3>
+                        {% if category.description %}
+                        <p class="text-white/70 text-sm mb-4 line-clamp-2">{{ category.description }}</p>
+                        {% endif %}
+                        <span class="inline-flex items-center gap-2 text-white text-sm font-medium group-hover:gap-4 transition-all">
+                            Xem san pham <i class="fas fa-arrow-right"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm">
+                        {{ category.products.count }} san pham
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-20">
+            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-folder-open text-4xl text-gray-300"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Chua co danh muc nao</h3>
+            <p class="text-gray-500">Vui long quay lai sau</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

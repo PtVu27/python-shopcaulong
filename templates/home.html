@@ -1,0 +1,598 @@
+{% extends 'base.html' %}
+
+{% block title %}PyShop - Vot Cau Long Chinh Hang | Thuong Hieu Hang Dau{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 text-white">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl animate-pulse-slow"
+            style="animation-delay: 1s;"></div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white/5 rounded-full blur-2xl">
+        </div>
+    </div>
+
+    <!-- Floating Shapes -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 right-20 animate-float">
+            <i class="fas fa-shuttlecock text-6xl text-white/10"></i>
+        </div>
+        <div class="absolute bottom-32 left-20 animate-float" style="animation-delay: 1.5s;">
+            <i class="fas fa-shuttlecock text-4xl text-white/10 rotate-45"></i>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-20 md:py-32 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="animate-slide-up">
+                <span class="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium mb-6">
+                    <i class="fas fa-star text-yellow-400 mr-2"></i>
+                    Thuong Hieu Hang Dau Viet Nam
+                </span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Nang Tam <br>
+                    <span class="bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">Dang
+                        Cap</span>
+                    <br>Cau Long
+                </h1>
+                <p class="text-lg text-gray-300 mb-8 max-w-lg">
+                    Kham pha bo suu tap vot cau long cao cap tu cac thuong hieu hang dau the gioi. Chat luong chinh
+                    hang, bao hanh tron doi.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="{% url 'search' %}"
+                        class="px-8 py-4 bg-white text-primary-700 font-semibold rounded-full hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl btn-ripple">
+                        <i class="fas fa-shopping-bag mr-2"></i>
+                        Mua Ngay
+                    </a>
+                    <a href="{% url 'category_list' %}"
+                        class="px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/30 font-semibold rounded-full hover:bg-white/20 transition-all duration-300">
+                        <i class="fas fa-th-large mr-2"></i>
+                        Xem Danh Muc
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="flex gap-8 mt-12 pt-8 border-t border-white/20">
+                    <div>
+                        <div class="text-3xl font-bold">500+</div>
+                        <div class="text-sm text-gray-400">San pham</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold">10K+</div>
+                        <div class="text-sm text-gray-400">Khach hang</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold">99%</div>
+                        <div class="text-sm text-gray-400">Hai long</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden md:block relative animate-fade-in">
+                <div class="relative">
+                    <!-- Main Product Image Placeholder -->
+                    <div
+                        class="w-full h-96 bg-gradient-to-br from-white/10 to-white/5 rounded-3xl backdrop-blur-sm flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-9xl text-white/30 animate-float"></i>
+                    </div>
+                    <!-- Floating Badges -->
+                    <div
+                        class="absolute -top-4 -right-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-4 py-2 rounded-full font-bold shadow-lg animate-bounce-in">
+                        <i class="fas fa-fire mr-1"></i> Hot
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-white text-gray-800 px-6 py-3 rounded-2xl shadow-xl animate-bounce-in"
+                        style="animation-delay: 0.3s;">
+                        <div class="text-sm text-gray-500">Gia chi tu</div>
+                        <div class="text-2xl font-bold text-primary-600">500,000d</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wave Divider -->
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
+                fill="#F9FAFB" />
+        </svg>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-8 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="flex items-center gap-3 bg-white p-4 rounded-2xl shadow-sm">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shipping-fast text-primary-600 text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-semibold text-gray-800">Mien phi ship</div>
+                    <div class="text-sm text-gray-500">Don tu 500K</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-4 rounded-2xl shadow-sm">
+                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-semibold text-gray-800">Chinh hang</div>
+                    <div class="text-sm text-gray-500">100% Authentic</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-4 rounded-2xl shadow-sm">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-sync-alt text-blue-600 text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-semibold text-gray-800">Doi tra 30 ngay</div>
+                    <div class="text-sm text-gray-500">Hoan tien 100%</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-4 rounded-2xl shadow-sm">
+                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-headset text-orange-600 text-xl"></i>
+                </div>
+                <div>
+                    <div class="font-semibold text-gray-800">Ho tro 24/7</div>
+                    <div class="text-sm text-gray-500">Tu van tan tam</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+{% if categories %}
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <span
+                class="inline-block px-4 py-1 bg-primary-100 text-primary-600 rounded-full text-sm font-medium mb-4">Danh
+                Muc</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Kham Pha Theo Danh Muc</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {% for category in categories %}
+            <a href="{% url 'category' slug=category.slug %}"
+                class="group relative overflow-hidden rounded-2xl aspect-square card-hover">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary-600 to-primary-800">
+                    {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}"
+                        class="w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-110 transition-all duration-500">
+                    {% endif %}
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4">
+                    <h3 class="text-white font-semibold text-lg group-hover:translate-y-0 transition-transform">{{
+                        category.name }}</h3>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Products -->
+{% if featured_products %}
+<section class="py-16">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between mb-12">
+            <div>
+                <span
+                    class="inline-block px-4 py-1 bg-primary-100 text-primary-600 rounded-full text-sm font-medium mb-4">Noi
+                    Bat</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">San Pham Noi Bat</h2>
+            </div>
+            <a href="{% url 'search' %}"
+                class="hidden md:flex items-center gap-2 text-primary-600 font-medium hover:gap-4 transition-all">
+                Xem tat ca <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for product in featured_products %}
+            <div class="bg-white rounded-2xl overflow-hidden card-hover group">
+                <div class="relative aspect-square overflow-hidden">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    {% else %}
+                    <div
+                        class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-4xl text-gray-300"></i>
+                    </div>
+                    {% endif %}
+
+                    {% if product.sale_price %}
+                    <div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+                        -{{ product.discount_percent }}%
+                    </div>
+                    {% endif %}
+
+                    {% if product.is_featured %}
+                    <div
+                        class="absolute top-3 right-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    {% endif %}
+
+                    <!-- Quick Actions -->
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                        <a href="{% url 'product' slug=product.slug %}"
+                            class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <form action="{% url 'add_to_cart' product_id=product.id %}" method="POST" class="inline">
+                            {% csrf_token %}
+                            <button type="submit"
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0"
+                                style="transition-delay: 0.1s;">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <div class="text-sm text-gray-500 mb-1">{{ product.brand|default:"PyShop" }}</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2 group-hover:text-primary-600 transition">
+                        <a href="{% url 'product' slug=product.slug %}">{{ product.name }}</a>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        {% if product.sale_price %}
+                        <span class="text-lg font-bold text-primary-600">{{ product.sale_price|floatformat:0 }}d</span>
+                        <span class="text-sm text-gray-400 line-through">{{ product.price|floatformat:0 }}d</span>
+                        {% else %}
+                        <span class="text-lg font-bold text-primary-600">{{ product.price|floatformat:0 }}d</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-8 md:hidden">
+            <a href="{% url 'search' %}" class="inline-flex items-center gap-2 text-primary-600 font-medium">
+                Xem tat ca <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Sale Banner -->
+<section class="py-16 bg-gradient-to-r from-primary-600 via-primary-700 to-accent-600 relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-0 left-1/4 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <span class="inline-block px-4 py-1 bg-white/20 text-white rounded-full text-sm font-medium mb-4">
+                    <i class="fas fa-fire mr-1"></i> Hot Deal
+                </span>
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    Giam Gia Den <span class="text-yellow-300">50%</span>
+                </h2>
+                <p class="text-white/80 text-lg mb-6">
+                    Chuong trinh khuyen mai dac biet cuoi nam. Nhanh tay san deal!
+                </p>
+                <a href="{% url 'search' %}?sale=1"
+                    class="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary-700 font-semibold rounded-full hover:bg-yellow-300 transition-all btn-ripple">
+                    <i class="fas fa-tags"></i> Xem Ngay
+                </a>
+            </div>
+
+            <!-- Countdown Timer (Static Display) -->
+            <div class="flex gap-4">
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center min-w-[80px]">
+                    <div class="text-3xl font-bold text-white">05</div>
+                    <div class="text-sm text-white/70">Ngay</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center min-w-[80px]">
+                    <div class="text-3xl font-bold text-white">12</div>
+                    <div class="text-sm text-white/70">Gio</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center min-w-[80px]">
+                    <div class="text-3xl font-bold text-white">45</div>
+                    <div class="text-sm text-white/70">Phut</div>
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-4 text-center min-w-[80px]">
+                    <div class="text-3xl font-bold text-white">30</div>
+                    <div class="text-sm text-white/70">Giay</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- New Products -->
+{% if new_products %}
+<section class="py-16">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between mb-12">
+            <div>
+                <span
+                    class="inline-block px-4 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium mb-4">Moi
+                    Nhat</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">San Pham Moi</h2>
+            </div>
+            <a href="{% url 'search' %}"
+                class="hidden md:flex items-center gap-2 text-primary-600 font-medium hover:gap-4 transition-all">
+                Xem tat ca <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for product in new_products %}
+            <div class="bg-white rounded-2xl overflow-hidden card-hover group">
+                <div class="relative aspect-square overflow-hidden">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    {% else %}
+                    <div
+                        class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-4xl text-gray-300"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+                        Moi
+                    </div>
+
+                    {% if product.sale_price %}
+                    <div class="absolute top-3 right-3 bg-red-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+                        -{{ product.discount_percent }}%
+                    </div>
+                    {% endif %}
+
+                    <div
+                        class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                        <a href="{% url 'product' slug=product.slug %}"
+                            class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <form action="{% url 'add_to_cart' product_id=product.id %}" method="POST" class="inline">
+                            {% csrf_token %}
+                            <button type="submit"
+                                class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition transform translate-y-4 group-hover:translate-y-0"
+                                style="transition-delay: 0.1s;">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <div class="text-sm text-gray-500 mb-1">{{ product.brand|default:"PyShop" }}</div>
+                    <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2 group-hover:text-primary-600 transition">
+                        <a href="{% url 'product' slug=product.slug %}">{{ product.name }}</a>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        {% if product.sale_price %}
+                        <span class="text-lg font-bold text-primary-600">{{ product.sale_price|floatformat:0 }}d</span>
+                        <span class="text-sm text-gray-400 line-through">{{ product.price|floatformat:0 }}d</span>
+                        {% else %}
+                        <span class="text-lg font-bold text-primary-600">{{ product.price|floatformat:0 }}d</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Brands -->
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <span
+                class="inline-block px-4 py-1 bg-primary-100 text-primary-600 rounded-full text-sm font-medium mb-4">Thuong
+                Hieu</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Doi Tac Chinh Hang</h2>
+        </div>
+
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+            <div
+                class="w-24 h-16 bg-white rounded-xl shadow-sm flex items-center justify-center p-4 grayscale hover:grayscale-0 transition">
+                <span class="font-bold text-xl text-gray-700">YONEX</span>
+            </div>
+            <div
+                class="w-24 h-16 bg-white rounded-xl shadow-sm flex items-center justify-center p-4 grayscale hover:grayscale-0 transition">
+                <span class="font-bold text-xl text-gray-700">VICTOR</span>
+            </div>
+            <div
+                class="w-24 h-16 bg-white rounded-xl shadow-sm flex items-center justify-center p-4 grayscale hover:grayscale-0 transition">
+                <span class="font-bold text-xl text-gray-700">LI-NING</span>
+            </div>
+            <div
+                class="w-24 h-16 bg-white rounded-xl shadow-sm flex items-center justify-center p-4 grayscale hover:grayscale-0 transition">
+                <span class="font-bold text-xl text-gray-700">MIZUNO</span>
+            </div>
+            <div
+                class="w-24 h-16 bg-white rounded-xl shadow-sm flex items-center justify-center p-4 grayscale hover:grayscale-0 transition">
+                <span class="font-bold text-xl text-gray-700">KAWASAKI</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-20">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <span
+                class="inline-block px-4 py-1 bg-primary-100 text-primary-600 rounded-full text-sm font-medium mb-4">Tai
+                Sao Chon Chung Toi</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800">PyShop - Diem Den Dang Tin Cay</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="text-center group">
+                <div
+                    class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6 transform group-hover:rotate-6 transition-transform">
+                    <i class="fas fa-medal text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">10+ Nam Kinh Nghiem</h3>
+                <p class="text-gray-600">Kinh nghiem hon 10 nam trong linh vuc cung cap thiet bi cau long chinh hang.
+                </p>
+            </div>
+
+            <div class="text-center group">
+                <div
+                    class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 transform group-hover:rotate-6 transition-transform">
+                    <i class="fas fa-check-double text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">100% Chinh Hang</h3>
+                <p class="text-gray-600">Cam ket 100% san pham chinh hang tu nha phan phoi chinh thuc.</p>
+            </div>
+
+            <div class="text-center group">
+                <div
+                    class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 transform group-hover:rotate-6 transition-transform">
+                    <i class="fas fa-hand-holding-usd text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Gia Tot Nhat</h3>
+                <p class="text-gray-600">Cam ket gia tot nhat thi truong, hoan tien chenh lech neu tim thay gia re hon.
+                </p>
+            </div>
+
+            <div class="text-center group">
+                <div
+                    class="w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6 transform group-hover:rotate-6 transition-transform">
+                    <i class="fas fa-headset text-3xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Ho Tro Tan Tinh</h3>
+                <p class="text-gray-600">Doi ngu tu van chuyen nghiep san sang ho tro ban 24/7.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-20 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 relative overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-accent-500/20 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-1 bg-white/10 text-white rounded-full text-sm font-medium mb-4">Danh
+                Gia</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white">Khach Hang Noi Gi Ve Chung Toi</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
+                <div class="flex items-center gap-1 text-yellow-400 mb-4">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-white/90 mb-6 leading-relaxed">"San pham chat luong, giao hang nhanh. Mua vot Yonex
+                    Astrox 99 o day gia tot hon nhieu noi khac. Se ung ho tiep!"</p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-primary-400 to-accent-400 rounded-full flex items-center justify-center text-white font-bold">
+                        MT</div>
+                    <div>
+                        <div class="text-white font-semibold">Minh Tuan</div>
+                        <div class="text-white/60 text-sm">Ha Noi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
+                <div class="flex items-center gap-1 text-yellow-400 mb-4">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-white/90 mb-6 leading-relaxed">"Dich vu tu van tan tinh, nhan vien hieu biet ve san pham.
+                    Duoc tu van chon vot phu hop voi loi choi. Rat hai long!"</p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-green-400 to-blue-400 rounded-full flex items-center justify-center text-white font-bold">
+                        TL</div>
+                    <div>
+                        <div class="text-white font-semibold">Thanh Loan</div>
+                        <div class="text-white/60 text-sm">TP. Ho Chi Minh</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
+                <div class="flex items-center gap-1 text-yellow-400 mb-4">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="text-white/90 mb-6 leading-relaxed">"Da mua nhieu lan tai PyShop, luon hai long ve chat luong.
+                    Bao hanh tot, doi tra de dang. Gia ca hop ly so voi chat luong."</p>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-400 rounded-full flex items-center justify-center text-white font-bold">
+                        VH</div>
+                    <div>
+                        <div class="text-white font-semibold">Van Hung</div>
+                        <div class="text-white/60 text-sm">Da Nang</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-16">
+    <div class="container mx-auto px-4">
+        <div class="bg-gradient-to-r from-primary-600 to-accent-600 rounded-3xl p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div
+                    class="absolute top-0 right-0 w-64 h-64 border-4 border-white rounded-full -translate-y-1/2 translate-x-1/2">
+                </div>
+                <div
+                    class="absolute bottom-0 left-0 w-48 h-48 border-4 border-white rounded-full translate-y-1/2 -translate-x-1/2">
+                </div>
+            </div>
+
+            <div class="relative z-10 max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Dang Ky Nhan Tin Khuyen Mai</h2>
+                <p class="text-white/80 mb-8">Nhan ngay voucher giam 10% cho don hang dau tien va cap nhat chuong trinh
+                    khuyen mai moi nhat.</p>
+
+                <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                    <input type="email" placeholder="Email cua ban"
+                        class="flex-1 px-6 py-4 rounded-full outline-none focus:ring-4 focus:ring-white/30">
+                    <button type="submit"
+                        class="px-8 py-4 bg-gray-900 text-white font-semibold rounded-full hover:bg-gray-800 transition btn-ripple">
+                        Dang Ky
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

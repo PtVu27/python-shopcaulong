@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Dang Ky | PyShop{% endblock %}
+
+{% block content %}
+<section class="py-12 md:py-20">
+    <div class="container mx-auto px-4">
+        <div class="max-w-md mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <a href="{% url 'home' %}" class="inline-flex items-center gap-3 mb-6">
+                    <div
+                        class="w-14 h-14 bg-gradient-to-br from-primary-600 to-accent-500 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-white text-2xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold gradient-text">PyShop</span>
+                </a>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Tao Tai Khoan Moi</h1>
+                <p class="text-gray-600">Dang ky de nhan nhieu uu dai hap dan</p>
+            </div>
+
+            <!-- Register Form -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 animate-slide-up">
+                <form method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ho *</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}
+                            <p class="text-red-500 text-sm mt-1">{{ form.first_name.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Ten *</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}
+                            <p class="text-red-500 text-sm mt-1">{{ form.last_name.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ten dang nhap *</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.email.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mat khau *</label>
+                        {{ form.password1 }}
+                        {% if form.password1.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.password1.errors.0 }}</p>
+                        {% endif %}
+                        <p class="text-xs text-gray-500 mt-1">Mat khau it nhat 8 ky tu, bao gom chu va so</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Xac nhan mat khau *</label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.password2.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="mb-6">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" required class="w-5 h-5 mt-0.5 text-primary-600 rounded">
+                            <span class="text-sm text-gray-600">
+                                Toi dong y voi <a href="#" class="text-primary-600 hover:underline">Dieu khoan su
+                                    dung</a> va <a href="#" class="text-primary-600 hover:underline">Chinh sach bao
+                                    mat</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary-500/30 transition-all btn-ripple">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Dang Ky
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="flex items-center gap-4 my-6">
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                    <span class="text-sm text-gray-500">hoac</span>
+                    <div class="flex-1 h-px bg-gray-200"></div>
+                </div>
+
+                <!-- Social Login -->
+                <div class="space-y-3">
+                    <button
+                        class="w-full py-3 px-4 border-2 border-gray-200 rounded-xl font-medium hover:bg-gray-50 transition flex items-center justify-center gap-3">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+                        Dang ky voi Google
+                    </button>
+                    <button
+                        class="w-full py-3 px-4 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition flex items-center justify-center gap-3">
+                        <i class="fab fa-facebook-f"></i>
+                        Dang ky voi Facebook
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Link -->
+            <p class="text-center text-gray-600 mt-8">
+                Da co tai khoan?
+                <a href="{% url 'login' %}" class="text-primary-600 font-semibold hover:underline">Dang nhap</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

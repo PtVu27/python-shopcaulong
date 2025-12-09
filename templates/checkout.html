@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}Thanh Toan | PyShop{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-gradient-to-r from-primary-700 to-accent-600 text-white py-8">
+    <div class="container mx-auto px-4">
+        <nav class="flex items-center gap-2 text-sm text-white/70 mb-2">
+            <a href="{% url 'home' %}" class="hover:text-white transition">Trang chu</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="{% url 'cart' %}" class="hover:text-white transition">Gio hang</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-white">Thanh toan</span>
+        </nav>
+        <h1 class="text-3xl md:text-4xl font-bold">Thanh Toan</h1>
+    </div>
+</section>
+
+<!-- Checkout -->
+<section class="py-12">
+    <div class="container mx-auto px-4">
+        <form method="POST" action="{% url 'checkout' %}">
+            {% csrf_token %}
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Checkout Form -->
+                <div class="flex-1">
+                    <!-- Shipping Info -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6 animate-fade-in">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 bg-primary-600 text-white rounded-full flex items-center justify-center text-sm font-bold">1</span>
+                            Thong Tin Giao Hang
+                        </h2>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Ho va ten *</label>
+                                {{ form.full_name }}
+                                {% if form.full_name.errors %}
+                                <p class="text-red-500 text-sm mt-1">{{ form.full_name.errors.0 }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                <p class="text-red-500 text-sm mt-1">{{ form.email.errors.0 }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">So dien thoai *</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}
+                                <p class="text-red-500 text-sm mt-1">{{ form.phone.errors.0 }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Dia chi *</label>
+                                {{ form.address }}
+                                {% if form.address.errors %}
+                                <p class="text-red-500 text-sm mt-1">{{ form.address.errors.0 }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tinh/Thanh pho *</label>
+                                {{ form.city }}
+                                {% if form.city.errors %}
+                                <p class="text-red-500 text-sm mt-1">{{ form.city.errors.0 }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Ghi chu</label>
+                                {{ form.note }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 animate-fade-in" style="animation-delay: 100ms;">
+                        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 bg-primary-600 text-white rounded-full flex items-center justify-center text-sm font-bold">2</span>
+                            Phuong Thuc Thanh Toan
+                        </h2>
+
+                        <div class="space-y-4">
+                            <label
+                                class="flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer hover:border-primary-500 transition has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
+                                <input type="radio" name="payment_method" value="cod" checked
+                                    class="w-5 h-5 text-primary-600">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-money-bill-wave text-2xl text-green-500"></i>
+                                        <div>
+                                            <div class="font-semibold">Thanh toan khi nhan hang (COD)</div>
+                                            <div class="text-sm text-gray-500">Tra tien mat khi nhan duoc hang</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label
+                                class="flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer hover:border-primary-500 transition has-[:checked]:border-primary-500 has-[:checked]:bg-primary-50">
+                                <input type="radio" name="payment_method" value="bank" class="w-5 h-5 text-primary-600">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-university text-2xl text-blue-500"></i>
+                                        <div>
+                                            <div class="font-semibold">Chuyen khoan ngan hang</div>
+                                            <div class="text-sm text-gray-500">Chuyen tien qua tai khoan ngan hang</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:w-96">
+                    <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-40 animate-fade-in"
+                        style="animation-delay: 200ms;">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Don Hang Cua Ban</h3>
+
+                        <!-- Cart Items -->
+                        <div class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                            {% for item in cart_items %}
+                            <div class="flex items-center gap-4">
+                                <div class="relative">
+                                    <div class="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden">
+                                        {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+                                            class="w-full h-full object-cover">
+                                        {% else %}
+                                        <div class="w-full h-full flex items-center justify-center">
+                                            <i class="fas fa-shuttlecock text-gray-300"></i>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    <span
+                                        class="absolute -top-2 -right-2 w-5 h-5 bg-primary-600 text-white text-xs rounded-full flex items-center justify-center">{{
+                                        item.quantity }}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 text-sm line-clamp-1">{{ item.product.name }}
+                                    </h4>
+                                    <p class="text-sm text-gray-500">{{ item.product.current_price|floatformat:0 }}d</p>
+                                </div>
+                                <span class="font-semibold">{{ item.total_price|floatformat:0 }}d</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <hr class="mb-6">
+
+                        <!-- Totals -->
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Tam tinh</span>
+                                <span class="font-semibold text-gray-800">{{ subtotal|floatformat:0 }}d</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Phi van chuyen</span>
+                                <span class="font-semibold text-gray-800">{{ shipping|floatformat:0 }}d</span>
+                            </div>
+                            <hr class="border-dashed">
+                            <div class="flex justify-between text-xl">
+                                <span class="font-bold">Tong cong</span>
+                                <span class="font-bold text-primary-600">{{ total|floatformat:0 }}d</span>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary-500/30 transition-all btn-ripple">
+                            <i class="fas fa-check mr-2"></i>
+                            Dat Hang
+                        </button>
+
+                        <p class="text-center text-sm text-gray-500 mt-4">
+                            <i class="fas fa-lock mr-1"></i>
+                            Thong tin cua ban duoc bao mat
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} | PyShop{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<section class="bg-gray-100 py-4">
+    <div class="container mx-auto px-4">
+        <nav class="flex items-center gap-2 text-sm text-gray-600">
+            <a href="{% url 'home' %}" class="hover:text-primary-600 transition">Trang chu</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="{% url 'category' slug=product.category.slug %}" class="hover:text-primary-600 transition">{{
+                product.category.name }}</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="text-gray-800">{{ product.name|truncatewords:5 }}</span>
+        </nav>
+    </div>
+</section>
+
+<!-- Product Detail -->
+<section class="py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Product Images -->
+            <div class="animate-fade-in">
+                <div class="relative aspect-square bg-white rounded-3xl overflow-hidden mb-4 shadow-sm">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" id="mainImage"
+                        class="w-full h-full object-cover">
+                    {% else %}
+                    <div
+                        class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-6xl text-gray-300"></i>
+                    </div>
+                    {% endif %}
+
+                    {% if product.sale_price %}
+                    <div class="absolute top-6 left-6 bg-red-500 text-white px-4 py-2 rounded-xl font-bold text-lg">
+                        -{{ product.discount_percent }}%
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Thumbnails -->
+                <div class="flex gap-3">
+                    {% if product.image %}
+                    <button onclick="changeImage('{{ product.image.url }}')"
+                        class="w-20 h-20 rounded-xl overflow-hidden border-2 border-primary-500 hover:border-primary-600 transition">
+                        <img src="{{ product.image.url }}" alt="" class="w-full h-full object-cover">
+                    </button>
+                    {% endif %}
+                    {% if product.image_2 %}
+                    <button onclick="changeImage('{{ product.image_2.url }}')"
+                        class="w-20 h-20 rounded-xl overflow-hidden border-2 border-gray-200 hover:border-primary-500 transition">
+                        <img src="{{ product.image_2.url }}" alt="" class="w-full h-full object-cover">
+                    </button>
+                    {% endif %}
+                    {% if product.image_3 %}
+                    <button onclick="changeImage('{{ product.image_3.url }}')"
+                        class="w-20 h-20 rounded-xl overflow-hidden border-2 border-gray-200 hover:border-primary-500 transition">
+                        <img src="{{ product.image_3.url }}" alt="" class="w-full h-full object-cover">
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="animate-slide-up">
+                <div class="mb-4">
+                    <span
+                        class="inline-block px-3 py-1 bg-primary-100 text-primary-600 rounded-full text-sm font-medium">{{
+                        product.category.name }}</span>
+                </div>
+
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">{{ product.name }}</h1>
+
+                <!-- Brand & Rating -->
+                <div class="flex items-center gap-4 mb-6">
+                    {% if product.brand %}
+                    <span class="text-gray-600">Thuong hieu: <strong class="text-gray-800">{{ product.brand
+                            }}</strong></span>
+                    {% endif %}
+                    <div class="flex items-center gap-1 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="text-gray-600 ml-1">(4.5)</span>
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="bg-gradient-to-r from-primary-50 to-accent-50 rounded-2xl p-6 mb-6">
+                    <div class="flex items-baseline gap-4">
+                        {% if product.sale_price %}
+                        <span class="text-4xl font-bold text-primary-600">{{ product.sale_price|floatformat:0 }}d</span>
+                        <span class="text-xl text-gray-400 line-through">{{ product.price|floatformat:0 }}d</span>
+                        <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            Tiet kiem {{ product.price|add:"-"|add:product.sale_price|floatformat:0 }}d
+                        </span>
+                        {% else %}
+                        <span class="text-4xl font-bold text-primary-600">{{ product.price|floatformat:0 }}d</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Stock Status -->
+                <div class="flex items-center gap-3 mb-6">
+                    {% if product.is_in_stock %}
+                    <span class="flex items-center gap-2 text-green-600">
+                        <i class="fas fa-check-circle"></i>
+                        Con hang ({{ product.stock }} san pham)
+                    </span>
+                    {% else %}
+                    <span class="flex items-center gap-2 text-red-500">
+                        <i class="fas fa-times-circle"></i>
+                        Het hang
+                    </span>
+                    {% endif %}
+                </div>
+
+                <!-- Specifications -->
+                {% if product.weight or product.material %}
+                <div class="bg-gray-50 rounded-2xl p-6 mb-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Thong so ky thuat</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        {% if product.weight %}
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-weight text-primary-600"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Trong luong</div>
+                                <div class="font-medium">{{ product.weight }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if product.material %}
+                        <div class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-layer-group text-primary-600"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Chat lieu</div>
+                                <div class="font-medium">{{ product.material }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Add to Cart -->
+                <form action="{% url 'add_to_cart' product_id=product.id %}" method="POST" class="mb-8">
+                    {% csrf_token %}
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="flex items-center border-2 border-gray-200 rounded-xl overflow-hidden">
+                            <button type="button" onclick="decreaseQty()"
+                                class="w-12 h-12 flex items-center justify-center hover:bg-gray-100 transition">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" name="quantity" id="quantity" value="1" min="1"
+                                max="{{ product.stock }}"
+                                class="w-16 h-12 text-center font-semibold border-x outline-none">
+                            <button type="button" onclick="increaseQty()"
+                                class="w-12 h-12 flex items-center justify-center hover:bg-gray-100 transition">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button type="submit" {% if not product.is_in_stock %}disabled{% endif %}
+                            class="flex-1 py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-primary-500/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed btn-ripple">
+                            <i class="fas fa-cart-plus mr-2"></i>
+                            Them vao gio hang
+                        </button>
+                        <button type="button"
+                            class="w-14 h-14 border-2 border-gray-200 rounded-xl flex items-center justify-center hover:border-red-500 hover:text-red-500 transition">
+                            <i class="far fa-heart text-xl"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Features -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <i class="fas fa-shipping-fast text-2xl text-primary-600 mb-2"></i>
+                        <div class="text-sm font-medium">Giao hang nhanh</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <i class="fas fa-shield-alt text-2xl text-primary-600 mb-2"></i>
+                        <div class="text-sm font-medium">Bao hanh 12 thang</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-xl">
+                        <i class="fas fa-sync-alt text-2xl text-primary-600 mb-2"></i>
+                        <div class="text-sm font-medium">Doi tra 30 ngay</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mt-16">
+            <div class="bg-white rounded-3xl p-8 shadow-sm">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Mo ta san pham</h2>
+                <div class="prose max-w-none text-gray-600 leading-relaxed">
+                    {{ product.description|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Products -->
+{% if related_products %}
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8">San Pham Lien Quan</h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {% for product in related_products %}
+            <div class="bg-white rounded-2xl overflow-hidden card-hover group">
+                <div class="relative aspect-square overflow-hidden">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    {% else %}
+                    <div
+                        class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-4xl text-gray-300"></i>
+                    </div>
+                    {% endif %}
+
+                    {% if product.sale_price %}
+                    <div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+                        -{{ product.discount_percent }}%
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="p-4">
+                    <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2 group-hover:text-primary-600 transition">
+                        <a href="{% url 'product' slug=product.slug %}">{{ product.name }}</a>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        {% if product.sale_price %}
+                        <span class="text-lg font-bold text-primary-600">{{ product.sale_price|floatformat:0 }}d</span>
+                        <span class="text-sm text-gray-400 line-through">{{ product.price|floatformat:0 }}d</span>
+                        {% else %}
+                        <span class="text-lg font-bold text-primary-600">{{ product.price|floatformat:0 }}d</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% block extra_js %}
+<script>
+    function changeImage(url) {
+        document.getElementById('mainImage').src = url;
+    }
+
+    function decreaseQty() {
+        const input = document.getElementById('quantity');
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+        }
+    }
+
+    function increaseQty() {
+        const input = document.getElementById('quantity');
+        const max = parseInt(input.max);
+        if (parseInt(input.value) < max) {
+            input.value = parseInt(input.value) + 1;
+        }
+    }
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PyShop - Vot Cau Long{% endblock %}</title>
+    <meta name="description"
+        content="{% block description %}PyShop - Chuyen ban vot cau long chinh hang, chat luong cao{% endblock %}">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7c3aed',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        },
+                        accent: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'slide-down': 'slideDown 0.3s ease-out',
+                        'scale-in': 'scaleIn 0.3s ease-out',
+                        'bounce-in': 'bounceIn 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Custom Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #9333ea 0%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Hover Card Effect */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(147, 51, 234, 0.25);
+        }
+
+        /* Button Ripple */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .btn-ripple:active::after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #9333ea, #0ea5e9);
+            border-radius: 4px;
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="font-sans bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300"
+        id="header">
+        <div class="container mx-auto px-4">
+            <!-- Top Bar -->
+            <div class="hidden md:flex justify-between items-center py-2 text-sm border-b border-gray-100">
+                <div class="flex items-center gap-4 text-gray-600">
+                    <span><i class="fas fa-phone-alt mr-2 text-primary-600"></i>Hotline: 1900 1234</span>
+                    <span><i class="fas fa-envelope mr-2 text-primary-600"></i>support@pyshop.vn</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-600 hover:text-primary-600 transition"><i
+                            class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Main Header -->
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <a href="{% url 'home' %}" class="flex items-center gap-3 group">
+                    <div
+                        class="w-12 h-12 bg-gradient-to-br from-primary-600 to-accent-500 rounded-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                        <i class="fas fa-shuttlecock text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">PyShop</h1>
+                        <p class="text-xs text-gray-500">Vot Cau Long Chinh Hang</p>
+                    </div>
+                </a>
+
+                <!-- Search -->
+                <form action="{% url 'search' %}" method="GET" class="hidden md:flex flex-1 max-w-xl mx-8">
+                    <div class="relative w-full">
+                        <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Tim kiem vot, phu kien..."
+                            class="w-full pl-5 pr-12 py-3 rounded-full border-2 border-gray-200 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 transition-all duration-300 outline-none">
+                        <button type="submit"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-full hover:shadow-lg hover:shadow-primary-500/30 transition-all duration-300">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2 md:gap-4">
+                    <!-- Mobile Search Toggle -->
+                    <button
+                        class="md:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-primary-600 transition"
+                        id="mobileSearchToggle">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+
+                    <!-- User -->
+                    {% if user.is_authenticated %}
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 px-4 py-2 rounded-full hover:bg-gray-100 transition">
+                            <div
+                                class="w-8 h-8 bg-gradient-to-br from-primary-500 to-accent-500 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                                {{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
+                            </div>
+                            <span class="hidden lg:block text-sm font-medium">{{ user.first_name }}</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                        <div
+                            class="absolute right-0 top-full mt-2 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            {% if user.is_staff %}
+                            <a href="/admin/"
+                                class="flex items-center gap-3 px-4 py-2 hover:bg-primary-50 text-primary-600 transition">
+                                <i class="fas fa-cog"></i>
+                                <span class="font-medium">Quan tri</span>
+                            </a>
+                            <hr class="my-2">
+                            {% endif %}
+                            <a href="#" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 transition">
+                                <i class="fas fa-user text-gray-400"></i>
+                                <span>Tai khoan</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 transition">
+                                <i class="fas fa-box text-gray-400"></i>
+                                <span>Don hang</span>
+                            </a>
+                            <hr class="my-2">
+                            <a href="{% url 'logout' %}"
+                                class="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 transition text-red-500">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Dang xuat</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{% url 'login' %}"
+                        class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full hover:bg-gray-100 transition">
+                        <i class="fas fa-user text-gray-600"></i>
+                        <span class="text-sm font-medium">Dang nhap</span>
+                    </a>
+                    {% endif %}
+
+                    <!-- Cart -->
+                    <a href="{% url 'cart' %}"
+                        class="relative flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-full hover:shadow-lg hover:shadow-primary-500/30 transition-all duration-300 btn-ripple">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="hidden md:inline text-sm font-medium">Gio hang</span>
+                        {% if cart_count > 0 %}
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center animate-bounce-in"
+                            id="cartBadge">
+                            {{ cart_count }}
+                        </span>
+                        {% endif %}
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-gray-600"
+                        id="mobileMenuToggle">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden md:block border-t border-gray-100">
+                <ul class="flex items-center justify-center gap-8 py-3">
+                    <li>
+                        <a href="{% url 'home' %}"
+                            class="flex items-center gap-2 text-gray-700 hover:text-primary-600 font-medium transition relative group">
+                            <i class="fas fa-home"></i>
+                            <span>Trang chu</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'category_list' %}"
+                            class="flex items-center gap-2 text-gray-700 hover:text-primary-600 font-medium transition relative group">
+                            <i class="fas fa-th-large"></i>
+                            <span>Danh muc</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'search' %}"
+                            class="flex items-center gap-2 text-gray-700 hover:text-primary-600 font-medium transition relative group">
+                            <i class="fas fa-fire"></i>
+                            <span>San pham moi</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-600 group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'search' %}?sale=1"
+                            class="flex items-center gap-2 text-red-500 hover:text-red-600 font-medium transition relative group">
+                            <i class="fas fa-tags"></i>
+                            <span>Khuyen mai</span>
+                            <span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-500 group-hover:w-full transition-all duration-300"></span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 px-4 py-3" id="mobileSearch">
+            <form action="{% url 'search' %}" method="GET">
+                <div class="relative">
+                    <input type="text" name="q" placeholder="Tim kiem san pham..."
+                        class="w-full pl-4 pr-12 py-3 rounded-full border-2 border-gray-200 focus:border-primary-500 outline-none">
+                    <button type="submit"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary-600 text-white rounded-full">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 bg-black/50 z-40 hidden" id="mobileMenuOverlay"></div>
+    <div class="fixed top-0 left-0 bottom-0 w-80 bg-white z-50 transform -translate-x-full transition-transform duration-300"
+        id="mobileMenu">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <a href="{% url 'home' %}" class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-primary-600 to-accent-500 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-shuttlecock text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">PyShop</span>
+                </a>
+                <button id="closeMobileMenu"
+                    class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="{% url 'home' %}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 transition">
+                    <i class="fas fa-home text-primary-600"></i>
+                    <span class="font-medium">Trang chu</span>
+                </a>
+                <a href="{% url 'category_list' %}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 transition">
+                    <i class="fas fa-th-large text-primary-600"></i>
+                    <span class="font-medium">Danh muc</span>
+                </a>
+                <a href="{% url 'search' %}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 transition">
+                    <i class="fas fa-fire text-primary-600"></i>
+                    <span class="font-medium">San pham moi</span>
+                </a>
+                <a href="{% url 'cart' %}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 transition">
+                    <i class="fas fa-shopping-bag text-primary-600"></i>
+                    <span class="font-medium">Gio hang</span>
+                    {% if cart_count > 0 %}
+                    <span class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">{{ cart_count
+                        }}</span>
+                    {% endif %}
+                </a>
+
+                <hr class="my-4">
+
+                {% if user.is_authenticated %}
+                <div class="px-4 py-3">
+                    <p class="text-sm text-gray-500">Xin chao,</p>
+                    <p class="font-medium">{{ user.first_name }} {{ user.last_name }}</p>
+                </div>
+                {% if user.is_staff %}
+                <a href="/admin/"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-50 text-primary-600 transition">
+                    <i class="fas fa-cog"></i>
+                    <span class="font-medium">Quan tri</span>
+                </a>
+                {% endif %}
+                <a href="{% url 'logout' %}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-50 text-red-500 transition">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="font-medium">Dang xuat</span>
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 transition">
+                    <i class="fas fa-sign-in-alt text-primary-600"></i>
+                    <span class="font-medium">Dang nhap</span>
+                </a>
+                <a href="{% url 'register' %}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 transition">
+                    <i class="fas fa-user-plus text-primary-600"></i>
+                    <span class="font-medium">Dang ky</span>
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+    </div>
+
+    <!-- Spacer for fixed header -->
+    <div class="h-32 md:h-40"></div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="fixed top-24 right-4 z-50 space-y-2" id="messages">
+        {% for message in messages %}
+        <div
+            class="animate-slide-down bg-white rounded-xl shadow-xl border-l-4 {% if message.tags == 'success' %}border-green-500{% elif message.tags == 'error' %}border-red-500{% elif message.tags == 'warning' %}border-yellow-500{% else %}border-blue-500{% endif %} p-4 flex items-center gap-3 max-w-sm">
+            {% if message.tags == 'success' %}
+            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+            {% elif message.tags == 'error' %}
+            <i class="fas fa-exclamation-circle text-red-500 text-xl"></i>
+            {% elif message.tags == 'warning' %}
+            <i class="fas fa-exclamation-triangle text-yellow-500 text-xl"></i>
+            {% else %}
+            <i class="fas fa-info-circle text-blue-500 text-xl"></i>
+            {% endif %}
+            <p class="text-gray-700">{{ message }}</p>
+            <button onclick="this.parentElement.remove()" class="ml-auto text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        // Auto hide messages after 5 seconds
+        setTimeout(() => {
+            const messages = document.getElementById('messages');
+            if (messages) {
+                messages.style.opacity = '0';
+                messages.style.transition = 'opacity 0.5s';
+                setTimeout(() => messages.remove(), 500);
+            }
+        }, 5000);
+    </script>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-20">
+        <!-- Main Footer -->
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- About -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-12 h-12 bg-gradient-to-br from-primary-600 to-accent-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-shuttlecock text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">PyShop</h3>
+                            <p class="text-sm text-gray-400">Vot Cau Long Chinh Hang</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">Chuyen cung cap cac san pham cau long chinh hang tu cac thuong hieu
+                        hang dau the gioi.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary-600 transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Lien ket nhanh</h4>
+                    <ul class="space-y-3">
+                        <li><a href="{% url 'home' %}"
+                                class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Trang chu</a></li>
+                        <li><a href="{% url 'category_list' %}"
+                                class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Danh muc</a></li>
+                        <li><a href="{% url 'search' %}"
+                                class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>San pham</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Gioi thieu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Lien he</a></li>
+                    </ul>
+                </div>
+
+                <!-- Policies -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Chinh sach</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Chinh sach van chuyen</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Chinh sach doi tra</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Chinh sach bao hanh</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Dieu khoan su dung</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition flex items-center gap-2"><i
+                                    class="fas fa-chevron-right text-xs text-primary-500"></i>Chinh sach bao mat</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Lien he</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-primary-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-primary-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400">123 Nguyen Van A, Quan 1, TP.HCM</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-primary-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone-alt text-primary-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">1900 1234</p>
+                                <p class="text-gray-400 text-sm">8:00 - 22:00 hang ngay</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div
+                                class="w-10 h-10 bg-primary-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-primary-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400">support@pyshop.vn</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="border-t border-gray-800">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-400 text-sm">&copy; 2024 PyShop. Tat ca quyen duoc bao luu.</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa"
+                            class="h-6 opacity-50 hover:opacity-100 transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg"
+                            alt="Mastercard" class="h-6 opacity-50 hover:opacity-100 transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" alt="Momo"
+                            class="h-6 opacity-50 hover:opacity-100 transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollToTop"
+        class="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:shadow-xl hover:scale-110 z-40">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove('-translate-x-full');
+            mobileMenuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenuFn() {
+            mobileMenu.classList.add('-translate-x-full');
+            mobileMenuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuToggle?.addEventListener('click', openMobileMenu);
+        closeMobileMenu?.addEventListener('click', closeMobileMenuFn);
+        mobileMenuOverlay?.addEventListener('click', closeMobileMenuFn);
+
+        // Mobile Search
+        const mobileSearchToggle = document.getElementById('mobileSearchToggle');
+        const mobileSearch = document.getElementById('mobileSearch');
+
+        mobileSearchToggle?.addEventListener('click', () => {
+            mobileSearch.classList.toggle('hidden');
+        });
+
+        // Scroll Effects
+        const header = document.getElementById('header');
+        const scrollToTop = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-md');
+                scrollToTop.classList.remove('opacity-0', 'invisible');
+                scrollToTop.classList.add('opacity-100', 'visible');
+            } else {
+                header.classList.remove('shadow-md');
+                scrollToTop.classList.add('opacity-0', 'invisible');
+                scrollToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        scrollToTop?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('vi-VN').format(amount) + 'd';
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Dat Hang Thanh Cong | PyShop{% endblock %}
+
+{% block content %}
+<section class="py-20">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl mx-auto text-center">
+            <!-- Success Animation -->
+            <div
+                class="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce-in">
+                <i class="fas fa-check text-5xl text-green-500"></i>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4 animate-slide-up">Dat Hang Thanh Cong!</h1>
+            <p class="text-xl text-gray-600 mb-8 animate-slide-up" style="animation-delay: 100ms;">
+                Cam on ban da mua sam tai PyShop
+            </p>
+
+            <!-- Order Info -->
+            <div class="bg-white rounded-2xl shadow-sm p-8 mb-8 animate-fade-in" style="animation-delay: 200ms;">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-primary-100 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-receipt text-3xl text-primary-600"></i>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-sm text-gray-500">Ma don hang</p>
+                        <p class="text-2xl font-bold text-primary-600">{{ order.order_number }}</p>
+                    </div>
+                </div>
+
+                <hr class="mb-6">
+
+                <div class="grid md:grid-cols-2 gap-6 text-left">
+                    <div>
+                        <h3 class="font-semibold text-gray-800 mb-3">Thong tin giao hang</h3>
+                        <div class="space-y-2 text-gray-600">
+                            <p><i class="fas fa-user mr-2 text-primary-500"></i>{{ order.full_name }}</p>
+                            <p><i class="fas fa-phone mr-2 text-primary-500"></i>{{ order.phone }}</p>
+                            <p><i class="fas fa-envelope mr-2 text-primary-500"></i>{{ order.email }}</p>
+                            <p><i class="fas fa-map-marker-alt mr-2 text-primary-500"></i>{{ order.address }}, {{
+                                order.city }}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 mb-3">Thong tin don hang</h3>
+                        <div class="space-y-2 text-gray-600">
+                            <p class="flex justify-between">
+                                <span>Phuong thuc:</span>
+                                <span class="font-medium">{{ order.get_payment_method_display }}</span>
+                            </p>
+                            <p class="flex justify-between">
+                                <span>Trang thai:</span>
+                                <span
+                                    class="inline-flex items-center gap-1 px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">
+                                    <i class="fas fa-clock"></i>
+                                    {{ order.get_status_display }}
+                                </span>
+                            </p>
+                            <p class="flex justify-between text-lg font-bold">
+                                <span>Tong tien:</span>
+                                <span class="text-primary-600">{{ order.total|floatformat:0 }}d</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="bg-primary-50 rounded-2xl p-6 mb-8 animate-fade-in" style="animation-delay: 300ms;">
+                <h3 class="font-semibold text-gray-800 mb-4">Buoc tiep theo</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-600">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="w-8 h-8 bg-primary-600 text-white rounded-full flex items-center justify-center text-sm">1</span>
+                        <span>Xac nhan don hang</span>
+                    </div>
+                    <i class="fas fa-chevron-right hidden md:block text-gray-400"></i>
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center text-sm">2</span>
+                        <span>Chuan bi hang</span>
+                    </div>
+                    <i class="fas fa-chevron-right hidden md:block text-gray-400"></i>
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center text-sm">3</span>
+                        <span>Giao hang</span>
+                    </div>
+                    <i class="fas fa-chevron-right hidden md:block text-gray-400"></i>
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center text-sm">4</span>
+                        <span>Hoan thanh</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in"
+                style="animation-delay: 400ms;">
+                <a href="{% url 'home' %}"
+                    class="px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-full hover:shadow-lg hover:shadow-primary-500/30 transition-all btn-ripple">
+                    <i class="fas fa-home mr-2"></i>
+                    Ve trang chu
+                </a>
+                <a href="{% url 'search' %}"
+                    class="px-8 py-4 bg-gray-100 text-gray-700 font-semibold rounded-full hover:bg-gray-200 transition">
+                    <i class="fas fa-shopping-bag mr-2"></i>
+                    Tiep tuc mua sam
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

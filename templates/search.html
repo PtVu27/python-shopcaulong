@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Tim kiem: {{ query }} | PyShop{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-gradient-to-r from-primary-700 to-accent-600 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl">
+            <nav class="flex items-center gap-2 text-sm text-white/70 mb-4">
+                <a href="{% url 'home' %}" class="hover:text-white transition">Trang chu</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">Tim kiem</span>
+            </nav>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Tim Kiem San Pham</h1>
+            
+            <!-- Search Form -->
+            <form action="{% url 'search' %}" method="GET" class="mt-6">
+                <div class="relative">
+                    <input type="text" name="q" value="{{ query }}" placeholder="Nhap ten san pham, thuong hieu..."
+                           class="w-full pl-5 pr-14 py-4 rounded-full text-gray-800 outline-none focus:ring-4 focus:ring-white/30">
+                    <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 bg-primary-600 text-white rounded-full hover:bg-primary-700 transition">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Search Results -->
+<section class="py-12">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <div class="lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded-2xl p-6 shadow-sm sticky top-40">
+                    <h3 class="font-bold text-lg mb-6 flex items-center gap-2">
+                        <i class="fas fa-filter text-primary-600"></i>
+                        Bo Loc
+                    </h3>
+                    
+                    <form method="GET" action="{% url 'search' %}">
+                        <input type="hidden" name="q" value="{{ query }}">
+                        
+                        <!-- Category Filter -->
+                        {% if categories %}
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Danh muc</h4>
+                            <div class="space-y-2 max-h-48 overflow-y-auto">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="category" value="" class="text-primary-600" {% if not request.GET.category %}checked{% endif %}>
+                                    <span class="text-sm">Tat ca</span>
+                                </label>
+                                {% for cat in categories %}
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="category" value="{{ cat.slug }}" class="text-primary-600" {% if request.GET.category == cat.slug %}checked{% endif %}>
+                                    <span class="text-sm">{{ cat.name }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Price Filter -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Khoang gia</h4>
+                            <div class="space-y-3">
+                                <input type="number" name="min_price" value="{{ request.GET.min_price }}" placeholder="Gia tu"
+                                       class="w-full px-4 py-2 border rounded-xl text-sm outline-none focus:border-primary-500">
+                                <input type="number" name="max_price" value="{{ request.GET.max_price }}" placeholder="Gia den"
+                                       class="w-full px-4 py-2 border rounded-xl text-sm outline-none focus:border-primary-500">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-3 bg-primary-600 text-white rounded-xl font-medium hover:bg-primary-700 transition">
+                            Tim kiem
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Results -->
+            <div class="flex-1">
+                {% if query %}
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800">
+                        Ket qua tim kiem cho "<span class="text-primary-600">{{ query }}</span>"
+                    </h2>
+                    <p class="text-gray-500">Tim thay {{ products.paginator.count }} san pham</p>
+                </div>
+                {% endif %}
+                
+                {% if products %}
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    {% for product in products %}
+                    <div class="bg-white rounded-2xl overflow-hidden card-hover group">
+                        <div class="relative aspect-square overflow-hidden">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            {% else %}
+                            <div class="w-full h-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                                <i class="fas fa-shuttlecock text-4xl text-gray-300"></i>
+                            </div>
+                            {% endif %}
+                            
+                            {% if product.sale_price %}
+                            <div class="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+                                -{{ product.discount_percent }}%
+                            </div>
+                            {% endif %}
+                            
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
+                                <a href="{% url 'product' slug=product.slug %}" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <form action="{% url 'add_to_cart' product_id=product.id %}" method="POST" class="inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-gray-800 hover:bg-primary-600 hover:text-white transition">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="text-sm text-gray-500 mb-1">{{ product.brand|default:"PyShop" }}</div>
+                            <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2 group-hover:text-primary-600 transition">
+                                <a href="{% url 'product' slug=product.slug %}">{{ product.name }}</a>
+                            </h3>
+                            <div class="flex items-center gap-2">
+                                {% if product.sale_price %}
+                                <span class="text-lg font-bold text-primary-600">{{ product.sale_price|floatformat:0 }}d</span>
+                                <span class="text-sm text-gray-400 line-through">{{ product.price|floatformat:0 }}d</span>
+                                {% else %}
+                                <span class="text-lg font-bold text-primary-600">{{ product.price|floatformat:0 }}d</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if products.has_other_pages %}
+                <div class="flex items-center justify-center gap-2 mt-12">
+                    {% if products.has_previous %}
+                    <a href="?q={{ query }}&page={{ products.previous_page_number }}" class="w-10 h-10 flex items-center justify-center rounded-full border hover:bg-gray-100 transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                    {% endif %}
+                    
+                    {% for num in products.paginator.page_range %}
+                    {% if products.number == num %}
+                    <span class="w-10 h-10 flex items-center justify-center rounded-full bg-primary-600 text-white font-medium">{{ num }}</span>
+                    {% elif num > products.number|add:'-3' and num < products.number|add:'3' %}
+                    <a href="?q={{ query }}&page={{ num }}" class="w-10 h-10 flex items-center justify-center rounded-full border hover:bg-gray-100 transition">{{ num }}</a>
+                    {% endif %}
+                    {% endfor %}
+                    
+                    {% if products.has_next %}
+                    <a href="?q={{ query }}&page={{ products.next_page_number }}" class="w-10 h-10 flex items-center justify-center rounded-full border hover:bg-gray-100 transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                {% else %}
+                <div class="text-center py-20">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-search text-4xl text-gray-300"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Khong tim thay san pham</h3>
+                    <p class="text-gray-500 mb-6">Thu thay doi tu khoa hoac bo loc khac</p>
+                    <a href="{% url 'home' %}" class="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-full hover:bg-primary-700 transition">
+                        <i class="fas fa-home"></i> Ve trang chu
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
